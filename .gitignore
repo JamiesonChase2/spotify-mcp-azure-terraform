@@ -1,0 +1,29 @@
+.DS_Store
+**/.DS_Store
+
+# Python
+**/__pycache__/
+**/*.py[cod]
+**/*.pyo
+**/*.egg-info/
+**/.pytest_cache/
+**/.mypy_cache/
+
+# Virtual environments
+**/.venv/
+**/venv/
+
+# Local env files / secrets
+**/.env
+**/.env.*
+
+# Terraform (do not commit state or local variable values)
+**/.terraform/
+**/*.tfstate
+**/*.tfstate.*
+**/crash.log
+**/crash.*.log
+**/terraform.tfvars
+**/*.auto.tfvars
+**/*.auto.tfvars.json
+

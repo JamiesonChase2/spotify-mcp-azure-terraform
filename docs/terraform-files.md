@@ -1,0 +1,31 @@
+# Terraform Files (What Each One Does)
+
+Folder: `/infra`
+- `variables.tf`
+  - Input variables (region, tags, email) plus sensitive secret values (Spotify/Last.fm).
+- `locals.tf`
+  - Derived values: standard tags and safe Azure names.
+- `main.tf`
+  - Azure foundation:
+    - Resource Group
+    - Log Analytics Workspace
+    - Container Apps Environment (connected to Log Analytics)
+- `acr.tf`
+  - Azure Container Registry (ACR) for storing the container image.
+- `identity.tf`
+  - User Assigned Managed Identity for the Container App.
+  - Role assignment `AcrPull` so the app can pull images from ACR without passwords.
+- `keyvault.tf`
+  - Key Vault with RBAC enabled.
+  - RBAC roles:
+    - You: manage secrets (write)
+    - App identity: read secrets at runtime (least privilege)
+- `secrets.tf`
+  - Creates Key Vault secrets from Terraform variables.
+- `containerapp.tf`
+  - Deploys the public Azure Container App:
+    - public HTTPS ingress on port `8080`
+    - pulls image from ACR using Managed Identity
+    - loads env vars from Key Vault-backed secrets
+- `outputs.tf`
+  - Helpful outputs for verification/scripts (ACR server, container app URL/FQDN, RG name).
